@@ -15,6 +15,9 @@ const jestConfig: JestConfigWithTsJest = {
   moduleNameMapper: {
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
+  roots: ['<rootDir>/src'], // restrict Jest to src only
+  testPathIgnorePatterns: ['/node_modules/', '/dist/'], // ignore compiled output
+  modulePathIgnorePatterns: ['/dist/'], // ensure Jest doesn't map mocks from dist
   collectCoverage: true,
   coverageDirectory: '<rootDir>/coverage',
   coverageReporters: ['text', 'lcov', 'html'],
